@@ -42,4 +42,80 @@ public class User extends Entity {
         this.picturePath = picturePath;
         this.interests = new HashSet<>(interests);
     }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+    public String getPicturePath() {
+        return picturePath;
+    }
+
+    public void setPicturePath(String picturePath) {
+        this.picturePath = picturePath;
+    }
+
+    /** A copy, so nobody can change the set behind the user's back. */
+    public Set<String> getInterests() {
+        return new HashSet<>(interests);
+    }
+
+    public void setInterests(Set<String> interests) {
+        this.interests = new HashSet<>(interests);
+    }
+
+    public boolean hasInterest(String interest) {
+        for (String own : interests) {
+            if (own.equalsIgnoreCase(interest)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public String toRecord() {
+        return buildRecord(
+                String.valueOf(getId()),
+                username,
+                passwordHash,
+                fullName,
+                bio,
+                picturePath,
+                joinValues(interests));
+    }
+
+    @Override
+    public String getDisplayText() {
+        StringBuilder builder = new StringBuilder();
+        builder.append("@").append(username);
+        if (fullName != null && !fullName.trim().isEmpty() && !fullName.equals(username)) {
+            builder.append(" (").append(fullName).append(")");
+        }
+        return builder.toString();
+    }
 }
